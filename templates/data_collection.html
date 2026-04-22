@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognitive Load Data Collection</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 Cognitive Load Detection - Data Collection</h1>
+            <p class="subtitle">Help train our ML model by completing typing tasks</p>
+        </header>
+
+        <div class="session-stats" id="sessionStats">
+            <div class="stat-card">
+                <div class="stat-value" id="totalSessions">0</div>
+                <div class="stat-label">Total Sessions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="focusedCount">0</div>
+                <div class="stat-label">Focused</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stressedCount">0</div>
+                <div class="stat-label">Stressed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="fatiguedCount">0</div>
+                <div class="stat-label">Fatigued</div>
+            </div>
+        </div>
+
+        <div class="setup-section" id="setupSection">
+            <h2>Session Setup</h2>
+            
+            <div class="form-group">
+                <label for="userId">Your Name (Optional):</label>
+                <input type="text" id="userId" placeholder="Anonymous" />
+            </div>
+
+            <div class="form-group">
+                <label for="cognitiveState">Select Your Current Mental State:</label>
+                <select id="cognitiveState">
+                    <option value="focused">Focused - Normal, relaxed state</option>
+                    <option value="stressed">Stressed - Time pressure, rushed</option>
+                    <option value="fatigued">Fatigued - Tired, low energy</option>
+                </select>
+            </div>
+
+            <div class="instructions">
+                <h3>Instructions</h3>
+                <ul>
+                    <li><strong>Focused:</strong> Type at your normal pace, relaxed</li>
+                    <li><strong>Stressed:</strong> Type as fast as possible, simulate pressure</li>
+                    <li><strong>Fatigued:</strong> Type when genuinely tired or after long session</li>
+                </ul>
+            </div>
+
+            <button id="startButton" class="btn btn-primary">Start Typing Task</button>
+        </div>
+
+        <div class="typing-section" id="typingSection" style="display: none;">
+            <div class="task-header">
+                <h2>Typing Task</h2>
+                <div class="timer" id="timer">00:00</div>
+            </div>
+
+            <div class="task-text" id="taskText"></div>
+
+            <div class="typing-area">
+                <textarea 
+                    id="typingInput" 
+                    placeholder="Start typing here..."
+                    rows="6"
+                ></textarea>
+            </div>
+
+            <div class="progress-info">
+                <div class="progress-item">
+                    <span class="label">Keystrokes:</span>
+                    <span class="value" id="keystrokeCount">0</span>
+                </div>
+                <div class="progress-item">
+                    <span class="label">Backspaces:</span>
+                    <span class="value" id="backspaceCount">0</span>
+                </div>
+                <div class="progress-item">
+                    <span class="label">Accuracy:</span>
+                    <span class="value" id="accuracy">100%</span>
+                </div>
+            </div>
+
+            <button id="finishButton" class="btn btn-success">Finish Session</button>
+        </div>
+
+        <div class="completion-section" id="completionSection" style="display: none;">
+            <div class="success-message">
+                <h2>✓ Session Completed!</h2>
+                <p>Thank you for contributing to the training data.</p>
+                <div class="session-summary">
+                    <p><strong>Keystrokes:</strong> <span id="finalKeystrokeCount"></span></p>
+                    <p><strong>Duration:</strong> <span id="finalDuration"></span></p>
+                    <p><strong>State:</strong> <span id="finalState"></span></p>
+                </div>
+            </div>
+            <button id="newSessionButton" class="btn btn-primary">Start New Session</button>
+        </div>
+    </div>
+
+    <script src="/static/js/data_collection.js"></script>
+</body>
+</html>

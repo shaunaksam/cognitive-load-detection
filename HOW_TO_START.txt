@@ -1,0 +1,50 @@
+# 2. Activate virtual environment
+venv\Scripts\activate
+
+# 3. Run quickstart (generates data + trains model)
+python main.py --quickstart
+
+# 4. Launch monitor
+python main.py --monitor
+
+
+C:\Users\shaun\Downloads\cognitive-load-detection>venv\Scripts\activate
+(venv) C:\Users\shaun\Downloads\cognitive-load-detection>python main.py
+======================================================================
+               🧠 COGNITIVE LOAD DETECTION SYSTEM
+======================================================================
+Machine Learning-based Mental State Detection from Typing Patterns
+======================================================================
+SYSTEM STATUS
+
+📁 Training Sessions: 903
+   - focused: 301
+   - stressed: 301
+   - fatigued: 301
+
+📊 Features Dataset: 903 samples, 16 features
+
+🤖 Model: Trained ✓
+   Location: C:\Users\shaun\Downloads\cognitive-load-detection\data\models\random_forest_model.pkl
+======================================================================
+✓ System ready!
+Run: python main.py --monitor
+======================================================================
+usage: main.py [-h] [--quickstart] [--collect] [--generate] [--extract] [--train] [--monitor] [--status]
+Cognitive Load Detection System
+
+options:
+  -h, --help    show this help message and exit
+  --quickstart  Quick setup with synthetic data
+  --collect     Start data collection web interface
+  --generate    Generate synthetic sample data
+  --extract     Extract features from collected data
+  --train       Train the ML model
+  --monitor     Launch real-time monitoring
+  --status      Show system status
+
+Examples:
+  python main.py --quickstart          # Quick setup with synthetic data
+  python main.py --collect             # Start data collection
+  python main.py --monitor             # Start real-time monitoring
+  python main.py --status              # Show system status

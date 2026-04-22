@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cognitive Monitor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ---------- BACKGROUND ---------- */
+
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  color: #f1f5f9;
+  min-height: 100vh;
+  background: #020617;
+  overflow-x: hidden;
+}
+
+.bg-gradient {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(120deg,#0f172a,#1e3a8a,#0ea5a4,#312e81);
+  background-size: 400% 400%;
+  animation: gradientFlow 18s ease infinite;
+  z-index: -3;
+}
+
+@keyframes gradientFlow {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.glow {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: .5;
+  animation: float 20s infinite linear;
+  z-index: -2;
+}
+
+.glow1 { background:#22d3ee; top:-100px; left:-100px; }
+.glow2 { background:#a78bfa; bottom:-100px; right:-100px; animation-delay:-10s; }
+
+@keyframes float {
+  0%{transform:translate(0,0)}
+  50%{transform:translate(80px,40px)}
+  100%{transform:translate(0,0)}
+}
+
+/* ---------- LAYOUT ---------- */
+
+.wrapper {
+  display:flex;
+  justify-content:center;
+  padding:40px;
+}
+
+.monitor-container {
+  width:100%;
+  max-width:900px;
+  backdrop-filter:blur(26px);
+  background:rgba(255,255,255,0.14);
+  border-radius:28px;
+  padding:48px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.35),
+    0 20px 60px rgba(0,0,0,0.45);
+}
+
+.card {
+  background:rgba(255,255,255,0.14);
+  border-radius:22px;
+  padding:28px;
+  margin-bottom:30px;
+}
+
+/* ---------- STATE BADGE ---------- */
+
+.state-display { text-align:center; }
+
+.state-badge {
+  display:inline-block;
+  padding:14px 32px;
+  border-radius:999px;
+  font-size:24px;
+  font-weight:600;
+  color:white;
+  background:linear-gradient(90deg,#22d3ee,#818cf8);
+}
+
+.state-focused { background:linear-gradient(90deg,#34d399,#22d3ee); }
+.state-stressed { background:linear-gradient(90deg,#fb7185,#f97316); }
+.state-fatigued { background:linear-gradient(90deg,#a78bfa,#818cf8); }
+
+/* ---------- TEXTAREA ---------- */
+
+textarea {
+  width:100%;
+  border:none;
+  border-radius:24px;
+  padding:32px;
+  font-size:18px;
+  background:rgba(255,255,255,.10);
+  color:white;
+  outline:none;
+  min-height:200px;
+}
+
+/* ---------- METRICS ---------- */
+
+.metrics-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:20px;
+}
+
+.metric-value {
+  font-size:28px;
+  font-weight:600;
+  text-align:center;
+}
+
+/* ---------- BARS ---------- */
+
+.prob-item { margin-bottom:18px; }
+
+.prob-bar-container {
+  background:rgba(255,255,255,.18);
+  height:26px;
+  border-radius:999px;
+  overflow:hidden;
+}
+
+.prob-bar {
+  height:100%;
+  border-radius:999px;
+  transition:width .5s ease;
+}
+
+.bar-focused { background:linear-gradient(90deg,#34d399,#22d3ee); }
+.bar-stressed { background:linear-gradient(90deg,#fb7185,#f97316); }
+.bar-fatigued { background:linear-gradient(90deg,#a78bfa,#818cf8); }
+
+button {
+  background:linear-gradient(90deg,#22d3ee,#818cf8);
+  border:none;
+  border-radius:999px;
+  padding:14px 36px;
+  cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg-gradient"></div>
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<div class="wrapper">
+<div class="monitor-container">
+
+<div class="form-group">
+    <label for="keyboardType">Keyboard Type (optional):</label>
+    <select id="keyboardType">
+        <option value="auto">Auto-detect</option>
+        <option value="mechanical">Mechanical</option>
+        <option value="membrane">Membrane</option>
+        <option value="laptop">Laptop</option>
+    </select>
+</div>
+
+<header>
+<h1>Cognitive Monitor</h1>
+<p>Real-time awareness of your mental state</p>
+</header>
+
+
+<div class="card state-display" id="stateIndicator">
+
+<div id="currentState" class="state-badge">
+Initializing...
+</div>
+
+<div id="confidenceScore">
+Confidence: --
+</div>
+
+</div>
+
+<div class="card">
+<textarea id="monitorInput"
+placeholder="Start typing..."></textarea>
+</div>
+
+<div class="card metrics-grid">
+
+<div>
+Typing Speed
+<div class="metric-value" id="typingSpeed">0</div>
+</div>
+
+<div>
+Avg Pause
+<div class="metric-value" id="avgPause">0</div>
+</div>
+
+<div>
+Backspace
+<div class="metric-value" id="backspaceRate">0</div>
+</div>
+
+<div>
+Errors
+<div class="metric-value" id="errorRate">0</div>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="prob-item">
+Focused
+<div class="prob-bar-container">
+<div class="prob-bar bar-focused" id="probFocused"></div>
+</div>
+<span id="probFocusedValue"></span>
+</div>
+
+<div class="prob-item">
+Stressed
+<div class="prob-bar-container">
+<div class="prob-bar bar-stressed" id="probStressed"></div>
+</div>
+<span id="probStressedValue"></span>
+</div>
+
+<div class="prob-item">
+Fatigued
+<div class="prob-bar-container">
+<div class="prob-bar bar-fatigued" id="probFatigued"></div>
+</div>
+<span id="probFatiguedValue"></span>
+</div>
+
+</div>
+
+<div style="text-align:center">
+<button id="resetButton">Reset</button>
+</div>
+
+</div>
+</div>
+
+<script>
+
+const stateMap = {
+  Focused: "state-focused",
+  Stressed: "state-stressed",
+  Fatigued: "state-fatigued"
+};
+
+const originalSetter = Object.getOwnPropertyDescriptor(
+  HTMLElement.prototype,
+  "innerText"
+).set;
+
+Object.defineProperty(document.getElementById("currentState"), "innerText", {
+  set(value) {
+    originalSetter.call(this, value);
+    this.className = "state-badge " + (stateMap[value] || "");
+  }
+});
+
+</script>
+
+<script src="/static/js/real_time_monitor.js"></script>
+
+</body>
+</html>
